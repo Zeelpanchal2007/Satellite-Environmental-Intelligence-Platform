@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics | EcoIntel</title>
+    <meta name="description" content="ML-powered environmental analytics — heatmaps, risk classification, anomaly detection.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+</head>
+<body class="page-fade">
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <nav class="nav">
+        <div class="logo">ECOINTEL 🛰️</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/upload">Upload</a>
+            <a href="/analytics" class="active">Analytics</a>
+            <a href="/llm-summary">Action Plan</a>
+            <a href="/about">About</a>
+        </div>
+    </nav>
+
+    <section class="hero" style="padding-bottom:1rem">
+        <h1>📊 Environmental Analytics</h1>
+        <p class="subtitle">ML-powered predictions using RandomForest, KMeans, and IsolationForest models. Compare cities and explore interactive visualizations.</p>
+    </section>
+
+    <div class="container-wide" id="analytics-container">
+        <!-- City Comparison -->
+        <div class="section-header">
+            <h2>🏙️ City Comparison</h2>
+            <p>Click any city card to view detailed analysis</p>
+        </div>
+        <div class="comparison-grid" id="comparison-container">
+            <div class="card" style="text-align:center;padding:3rem;grid-column:span 4">
+                <span class="loading-spinner"></span>
+                <p style="margin-top:1rem;color:var(--text-muted)">Loading city data...</p>
+            </div>
+        </div>
+
+        <!-- City Detail -->
+        <div id="city-detail" style="margin-top:3rem">
+            <!-- Populated dynamically -->
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>ML Models: rf_temp_model.pkl · rf_risk_model.pkl · kmeans_model.pkl · isolation_model.pkl</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoIntel — Satellite Environmental Intelligence Platform</title>
+    <meta name="description" content="AI-powered satellite environmental monitoring, ML predictions, and action plans for Gujarat cities.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body class="page-fade">
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="logo">ECOINTEL 🛰️</div>
+        <div class="nav-links">
+            <a href="/" class="active">Home</a>
+            <a href="/upload">Upload</a>
+            <a href="/analytics">Analytics</a>
+            <a href="/llm-summary">Action Plan</a>
+            <a href="/about">About</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-badge">
+            <span class="pulse"></span>
+            Platform Active · Processing Satellite Data
+        </div>
+        <h1>Unified Environmental<br>Intelligence Platform</h1>
+        <p class="subtitle">
+            Advanced satellite image preprocessing, ML-powered environmental analytics,
+            and AI-generated action plans for sustainable urban planning across Gujarat.
+        </p>
+        <div class="hero-buttons">
+            <a href="/upload" class="btn btn-primary btn-lg">🛰️ Upload Satellite Images</a>
+            <a href="/analytics" class="btn btn-secondary btn-lg">📊 View Analytics</a>
+            <a href="/llm-summary" class="btn btn-secondary btn-lg">🤖 Get Action Plan</a>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats-grid" id="landing-stats">
+        <div class="card stat-card card-glow">
+            <div class="stat-icon">🏙️</div>
+            <div class="stat-value" data-count="4">0</div>
+            <div class="stat-label">Cities Supported</div>
+        </div>
+        <div class="card stat-card card-glow">
+            <div class="stat-icon">🤖</div>
+            <div class="stat-value" data-count="4">0</div>
+            <div class="stat-label">ML Models Active</div>
+        </div>
+        <div class="card stat-card card-glow">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-value" data-count="{{ stats.total_hotspots or 12 }}">0</div>
+            <div class="stat-label">Hotspots Detected</div>
+        </div>
+        <div class="card stat-card card-glow">
+            <div class="stat-icon">📡</div>
+            <div class="stat-value" data-count="6">0</div>
+            <div class="stat-label">Satellite Feeds</div>
+        </div>
+    </div>
+
+    <!-- City Selection -->
+    <div class="container">
+        <div class="section-header">
+            <h2>🏙️ Select a City to Analyze</h2>
+            <p>Choose from supported Gujarat cities or upload your own imagery</p>
+        </div>
+        <div class="city-pills">
+            <button class="city-pill" onclick="selectCity('Ahmedabad')">📍 Ahmedabad</button>
+            <button class="city-pill" onclick="selectCity('Surat')">📍 Surat</button>
+            <button class="city-pill" onclick="selectCity('Vadodara')">📍 Vadodara</button>
+            <button class="city-pill" onclick="selectCity('Rajkot')">📍 Rajkot</button>
+        </div>
+
+        <!-- Quick Analysis -->
+        <div class="card" style="max-width:600px;margin:2rem auto;padding:2.5rem;text-align:center">
+            <h3 style="margin-bottom:1.5rem">⚡ Quick Analysis</h3>
+            <div class="form-group" style="text-align:left;position:relative">
+                <label>City / GPS Coordinates</label>
+                <input type="text" id="city-input" class="form-input" placeholder="Type city name...">
+                <div id="city-list" style="position:absolute;top:100%;left:0;right:0;background:var(--surface);border-radius:0 0 var(--radius-md) var(--radius-md);box-shadow:var(--shadow-md);z-index:50;overflow:hidden"></div>
+            </div>
+            <button class="btn btn-primary" style="width:100%" onclick="submitAnalysis()">Analyze 🔬</button>
+        </div>
+    </div>
+
+    <!-- Features -->
+    <div class="container">
+        <div class="section-header">
+            <h2>🚀 Platform Capabilities</h2>
+            <p>End-to-end environmental intelligence pipeline</p>
+        </div>
+        <div class="features-grid">
+            <div class="card card-glow feature-card">
+                <div class="feature-icon" style="background:rgba(59,130,246,0.15)">📷</div>
+                <h3>Satellite Image Processing</h3>
+                <p>Upload True Color, False Color & NDVI images. Automatic NDVI, NDWI computation with vegetation and water flag extraction.</p>
+            </div>
+            <div class="card card-glow feature-card">
+                <div class="feature-icon" style="background:rgba(139,92,246,0.15)">🤖</div>
+                <h3>ML Predictions</h3>
+                <p>Pre-trained RandomForest, KMeans, and IsolationForest models for temperature prediction, risk classification, hotspot detection, and anomaly detection.</p>
+            </div>
+            <div class="card card-glow feature-card">
+                <div class="feature-icon" style="background:rgba(16,185,129,0.15)">🧠</div>
+                <h3>AI Action Plans</h3>
+                <p>Rule-based LLM generates detailed environmental reports with problems, causes, impacts, and actionable solutions for city planners.</p>
+            </div>
+            <div class="card card-glow feature-card">
+                <div class="feature-icon" style="background:rgba(245,158,11,0.15)">🗺️</div>
+                <h3>Interactive Maps</h3>
+                <p>Leaflet-powered heatmaps showing pollution zones, vegetation stress, and risk areas with satellite basemaps.</p>
+            </div>
+            <div class="card card-glow feature-card">
+                <div class="feature-icon" style="background:rgba(6,182,212,0.15)">📊</div>
+                <h3>City Comparison</h3>
+                <p>Compare environmental parameters across Ahmedabad, Surat, Vadodara, and Rajkot side by side.</p>
+            </div>
+            <div class="card card-glow feature-card">
+                <div class="feature-icon" style="background:rgba(239,68,68,0.15)">💾</div>
+                <h3>Pixel-Level Database</h3>
+                <p>SQLite database stores preprocessed features and ML outputs per pixel for time-series analysis and historical comparisons.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Built with 🛰️ Premium Satellite Intelligence Stack</p>
+        <p style="margin-top:0.5rem">Flask · SQLite · scikit-learn · PIL · Leaflet · Chart.js</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

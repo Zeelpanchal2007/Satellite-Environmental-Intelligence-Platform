@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Action Plan | EcoIntel</title>
+    <meta name="description" content="AI-generated environmental action plans with problems, causes, impacts, and solutions.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="page-fade">
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <nav class="nav">
+        <div class="logo">ECOINTEL 🛰️</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/upload">Upload</a>
+            <a href="/analytics">Analytics</a>
+            <a href="/llm-summary" class="active">Action Plan</a>
+            <a href="/about">About</a>
+        </div>
+    </nav>
+
+    <section class="hero" style="padding-bottom:1rem">
+        <h1>🤖 Environmental Action Plan</h1>
+        <p class="subtitle">AI-generated comprehensive analysis with identified problems, root causes, environmental impacts, and actionable recommendations for city planners.</p>
+    </section>
+
+    <div class="container" style="max-width:900px" id="llm-container">
+        <!-- City Selection -->
+        <div class="card" style="margin-bottom:2rem;text-align:center">
+            <div class="form-group" style="max-width:400px;margin:0 auto;text-align:left">
+                <label>Select City</label>
+                <select id="llm-city-select" class="form-select">
+                    <option value="">Choose a city...</option>
+                    <option value="Ahmedabad">Ahmedabad</option>
+                    <option value="Surat">Surat</option>
+                    <option value="Vadodara">Vadodara</option>
+                    <option value="Rajkot">Rajkot</option>
+                </select>
+            </div>
+            <button id="generate-btn" class="btn btn-primary btn-lg" style="margin-top:1.5rem;min-width:250px" onclick="generateSummary()">
+                🧠 Generate Action Plan
+            </button>
+        </div>
+
+        <!-- Results Container -->
+        <div id="llm-results">
+            <div class="card" style="text-align:center;padding:4rem">
+                <div style="font-size:4rem;margin-bottom:1rem;opacity:0.3">🤖</div>
+                <h3 style="opacity:0.5">Select a city and generate a plan</h3>
+                <p style="color:var(--text-muted);margin-top:0.75rem">The AI will analyze environmental parameters and generate a comprehensive action plan with problems, causes, impacts, and recommended solutions.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>AI Engine: Rule-based Environmental Intelligence · Export as CSV or PDF</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

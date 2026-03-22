@@ -1,0 +1,31 @@
+city,state,latitude,longitude,PM2.5,PM10,NO2,SO2,CO,OZONE,NH3
+Delhi,Delhi,28.6139,77.209,158,176,70,30,66,33,15
+Mumbai,Maharashtra,19.076,72.8777,49,113,25,9,35,53,8
+Bengaluru,Karnataka,12.9716,77.5946,62,83,15,13,24,10,3
+Ahmedabad,Gujarat,23.0225,72.5714,181,243,26,20,74,2,6
+Pune,Maharashtra,18.5204,73.8567,67,97,41,15,38,7,3
+Chennai,Tamil Nadu,13.0827,80.2707,45,78,18,8,22,15,5
+Kolkata,West Bengal,22.5726,88.3639,120,165,55,25,58,12,10
+Hyderabad,Telangana,17.385,78.4867,55,85,22,10,28,18,4
+Patna,Bihar,25.6093,85.1376,173,209,45,6,66,30,4
+Lucknow,Uttar Pradesh,26.8467,80.9462,155,190,60,20,55,25,12
+Chandigarh,Chandigarh,30.7333,76.7794,51,80,15,6,21,51,16
+Gaya,Bihar,24.7955,84.9994,60,80,9,42,2,18,4
+Raipur,Chhattisgarh,21.2514,81.6296,58,131,26,62,30,7,4
+Jaipur,Rajasthan,26.9124,75.7873,110,160,42,18,45,22,8
+Surat,Gujarat,21.1702,72.8311,60,175,24,26,35,10,4
+Vadodara,Gujarat,22.3072,73.1812,91,128,20,21,28,6,3
+Indore,Madhya Pradesh,22.7196,75.8577,88,148,43,12,36,12,4
+Nagpur,Maharashtra,21.1458,79.0882,112,122,32,25,35,18,8
+Visakhapatnam,Andhra Pradesh,17.6868,83.2185,40,65,15,7,18,20,3
+Bhopal,Madhya Pradesh,23.2599,77.4126,63,143,29,8,31,64,8
+Guwahati,Assam,26.1445,91.7362,35,50,6,7,21,15,2
+Thiruvananthapuram,Kerala,8.5241,76.9366,23,60,6,3,45,11,2
+Faridabad,Haryana,28.4089,77.3178,191,228,25,8,63,28,9
+Gurugram,Haryana,28.4595,77.0266,152,148,83,31,97,17,9
+Gandhinagar,Gujarat,23.2156,72.6369,67,160,26,20,51,10,3
+Rajkot,Gujarat,22.3039,70.8022,45,80,14,16,22,6,4
+Kochi,Kerala,9.9312,76.2673,30,55,10,5,15,18,3
+Coimbatore,Tamil Nadu,11.0168,76.9558,35,60,12,6,18,14,4
+Varanasi,Uttar Pradesh,25.3176,82.9739,140,185,50,22,48,20,10
+Agra,Uttar Pradesh,27.1767,78.0081,130,175,45,18,42,18,8

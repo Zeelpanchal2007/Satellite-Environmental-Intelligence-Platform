@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload | EcoIntel</title>
+    <meta name="description" content="Upload satellite images for environmental analysis — True Color, False Color, NDVI.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="page-fade">
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <nav class="nav">
+        <div class="logo">ECOINTEL 🛰️</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/upload" class="active">Upload</a>
+            <a href="/analytics">Analytics</a>
+            <a href="/llm-summary">Action Plan</a>
+            <a href="/about">About</a>
+        </div>
+    </nav>
+
+    <section class="hero" style="padding-bottom:1rem">
+        <h1>📤 Upload Satellite Images</h1>
+        <p class="subtitle">Upload 3 images per city: True Color, False Color (Red Band), and NDVI. The system will automatically preprocess, extract features, and run ML predictions.</p>
+    </section>
+
+    <div class="container" style="max-width:900px">
+        <form id="upload-form" onsubmit="event.preventDefault(); submitUpload();">
+            <!-- City Selection -->
+            <div class="card" style="margin-bottom:2rem">
+                <div class="form-group">
+                    <label>Select City</label>
+                    <select id="city-select" class="form-select" required>
+                        <option value="">Choose a city...</option>
+                        {% for city in cities %}
+                        <option value="{{ city }}">{{ city }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <!-- Image Upload Grid -->
+            <div class="upload-grid">
+                <!-- True Color -->
+                <div class="card upload-zone" id="tc-zone">
+                    <input type="file" id="true-color-input" accept="image/*" style="display:none">
+                    <div class="upload-icon">🌍</div>
+                    <h4>True Color</h4>
+                    <p>RGB satellite image</p>
+                    <p style="font-size:0.7rem;color:var(--accent);margin-top:0.5rem">Required *</p>
+                    <div class="preview" style="display:none;margin-top:1rem"></div>
+                </div>
+
+                <!-- False Color -->
+                <div class="card upload-zone" id="fc-zone">
+                    <input type="file" id="false-color-input" accept="image/*" style="display:none">
+                    <div class="upload-icon">🔴</div>
+                    <h4>False Color</h4>
+                    <p>Near-infrared band</p>
+                    <p style="font-size:0.7rem;color:var(--text-muted);margin-top:0.5rem">Optional</p>
+                    <div class="preview" style="display:none;margin-top:1rem"></div>
+                </div>
+
+                <!-- NDVI -->
+                <div class="card upload-zone" id="ndvi-zone">
+                    <input type="file" id="ndvi-input" accept="image/*" style="display:none">
+                    <div class="upload-icon">🌿</div>
+                    <h4>NDVI Image</h4>
+                    <p>Vegetation index map</p>
+                    <p style="font-size:0.7rem;color:var(--text-muted);margin-top:0.5rem">Optional</p>
+                    <div class="preview" style="display:none;margin-top:1rem"></div>
+                </div>
+            </div>
+
+            <!-- Info Card -->
+            <div class="card" style="margin-top:2rem">
+                <h4 style="margin-bottom:0.75rem">ℹ️ Image Requirements</h4>
+                <ul style="font-size:0.85rem;color:var(--text-muted);list-style:none;padding:0">
+                    <li style="padding:0.25rem 0">✓ Supported formats: JPG, PNG, TIFF, BMP</li>
+                    <li style="padding:0.25rem 0">✓ Maximum file size: 32MB per image</li>
+                    <li style="padding:0.25rem 0">✓ Images are auto-resized to 256×256 for processing</li>
+                    <li style="padding:0.25rem 0">✓ True Color is required; False Color and NDVI are optional (will approximate from True Color if missing)</li>
+                </ul>
+            </div>
+
+            <!-- Submit -->
+            <div style="text-align:center;margin-top:2rem">
+                <button type="submit" id="upload-btn" class="btn btn-primary btn-lg" style="min-width:300px">
+                    🔬 Process & Analyze
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <footer class="footer">
+        <p>Images are processed locally · No data leaves your server</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

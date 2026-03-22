@@ -1,0 +1,47 @@
+{
+  "cols": [
+    "city",
+    "time",
+    "temperature",
+    "soil_moisture",
+    "pollution",
+    "vegetation",
+    "heat_index",
+    "env_score",
+    "anomaly"
+  ],
+  "cities": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Gandhinagar"
+  ],
+  "temp_feats": [
+    "soil_moisture",
+    "pollution",
+    "vegetation",
+    "heat_index",
+    "env_score",
+    "temp_lag1",
+    "temp_lag2"
+  ],
+  "risk_feats": [
+    "soil_moisture",
+    "pollution",
+    "vegetation",
+    "heat_index",
+    "env_score",
+    "temp_lag1",
+    "temp_lag2"
+  ],
+  "km_feats": [
+    "pollution",
+    "vegetation"
+  ],
+  "iso_feats": [
+    "temperature",
+    "pollution",
+    "vegetation"
+  ]
+}

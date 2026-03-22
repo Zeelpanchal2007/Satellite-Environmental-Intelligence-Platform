@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preprocessing | EcoIntel</title>
+    <meta name="description" content="Feature extraction from satellite images — NDVI, NDWI, vegetation and water flags.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="page-fade">
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <nav class="nav">
+        <div class="logo">ECOINTEL 🛰️</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/upload">Upload</a>
+            <a href="/preprocessing" class="active">Preprocessing</a>
+            <a href="/analytics">Analytics</a>
+            <a href="/llm-summary">Action Plan</a>
+            <a href="/about">About</a>
+        </div>
+    </nav>
+
+    <section class="hero" style="padding-bottom:1rem">
+        <h1>📡 Feature Extraction Results</h1>
+        <p class="subtitle">NDVI, NDWI, Vegetation & Water flags computed from uploaded satellite imagery for <strong id="pp-city" style="color:var(--accent)">---</strong></p>
+    </section>
+
+    <div class="container" id="preprocessing-results">
+        <div class="card" style="text-align:center;padding:4rem">
+            <div class="loading-spinner" style="width:40px;height:40px;margin:0 auto 1rem"></div>
+            <h3>Loading Results...</h3>
+            <p style="color:var(--text-muted);margin-top:1rem">If no data appears, please <a href="/upload" style="color:var(--accent)">upload images first</a>.</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Preprocessing pipeline: PIL + NumPy · Resolution: 256×256</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

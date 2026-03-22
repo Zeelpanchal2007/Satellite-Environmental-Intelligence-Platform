@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | EcoIntel</title>
+    <meta name="description" content="About the Unified Environmental Intelligence Platform — workflow, architecture, and supported satellites.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="page-fade">
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <nav class="nav">
+        <div class="logo">ECOINTEL 🛰️</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/upload">Upload</a>
+            <a href="/analytics">Analytics</a>
+            <a href="/llm-summary">Action Plan</a>
+            <a href="/about" class="active">About</a>
+        </div>
+    </nav>
+
+    <section class="hero" style="padding-bottom:1rem">
+        <h1>ℹ️ About the Platform</h1>
+        <p class="subtitle">System architecture, data pipeline workflow, supported satellites, and technical details.</p>
+    </section>
+
+    <div class="container" style="max-width:900px">
+
+        <!-- Workflow -->
+        <div class="card" style="margin-bottom:2rem">
+            <h3 style="margin-bottom:1.5rem;font-family:'Space Grotesk',sans-serif">🔄 End-to-End Workflow</h3>
+            <div class="workflow-steps">
+                <div class="card workflow-step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <h4>📷 Image Upload</h4>
+                        <p>Upload True Color, False Color (NIR), and NDVI satellite imagery for any supported Gujarat city.</p>
+                    </div>
+                </div>
+                <div class="card workflow-step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <h4>🔬 Preprocessing & Feature Extraction</h4>
+                        <p>Compute NDVI (Vegetation), NDWI (Water), vegetation & water flags, soil moisture estimation, heat index, and pollution proxy from image bands.</p>
+                    </div>
+                </div>
+                <div class="card workflow-step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <h4>🤖 ML Model Predictions</h4>
+                        <p>Run pre-trained scikit-learn models: RandomForest (temperature, risk), KMeans (hotspot clustering), IsolationForest (anomaly detection).</p>
+                    </div>
+                </div>
+                <div class="card workflow-step">
+                    <div class="step-number">4</div>
+                    <div>
+                        <h4>🧠 AI Action Plan Generation</h4>
+                        <p>Rule-based intelligence engine generates comprehensive reports with identified problems, root causes, environmental impacts, and recommended interventions.</p>
+                    </div>
+                </div>
+                <div class="card workflow-step">
+                    <div class="step-number">5</div>
+                    <div>
+                        <h4>🌐 Web Dashboard</h4>
+                        <p>Interactive visualization with Leaflet maps, Chart.js graphs, pixel-level data tables, and exportable reports.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Supported Satellites -->
+        <div class="card" style="margin-bottom:2rem">
+            <h3 style="margin-bottom:1.5rem;font-family:'Space Grotesk',sans-serif">🛰️ Supported Satellite Missions</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem">
+                <div class="card satellite-card">
+                    <div class="sat-dot"></div>
+                    <div>
+                        <strong>MODIS Terra</strong>
+                        <div style="font-size:0.75rem;color:var(--text-muted)">NASA · 1km · LST, NDVI</div>
+                    </div>
+                </div>
+                <div class="card satellite-card">
+                    <div class="sat-dot"></div>
+                    <div>
+                        <strong>Sentinel-2</strong>
+                        <div style="font-size:0.75rem;color:var(--text-muted)">ESA · 10m · RGB, NDVI, NDWI</div>
+                    </div>
+                </div>
+                <div class="card satellite-card">
+                    <div class="sat-dot delayed"></div>
+                    <div>
+                        <strong>Landsat-8</strong>
+                        <div style="font-size:0.75rem;color:var(--text-muted)">USGS · 30m · LST, True Color</div>
+                    </div>
+                </div>
+                <div class="card satellite-card">
+                    <div class="sat-dot"></div>
+                    <div>
+                        <strong>Resourcesat-2A</strong>
+                        <div style="font-size:0.75rem;color:var(--text-muted)">ISRO · 5.8m · LISS-IV, AWiFS</div>
+                    </div>
+                </div>
+                <div class="card satellite-card">
+                    <div class="sat-dot"></div>
+                    <div>
+                        <strong>INSAT-3D</strong>
+                        <div style="font-size:0.75rem;color:var(--text-muted)">ISRO · Geostationary · Weather</div>
+                    </div>
+                </div>
+                <div class="card satellite-card">
+                    <div class="sat-dot"></div>
+                    <div>
+                        <strong>SMAP</strong>
+                        <div style="font-size:0.75rem;color:var(--text-muted)">NASA · 9km · Soil Moisture</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Tech Stack -->
+        <div class="card" style="margin-bottom:2rem">
+            <h3 style="margin-bottom:1.5rem;font-family:'Space Grotesk',sans-serif">🛠️ Technology Stack</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem">
+                <div style="padding:1rem;background:rgba(255,255,255,0.02);border-radius:var(--radius-md);text-align:center">
+                    <div style="font-size:2rem;margin-bottom:0.5rem">🐍</div>
+                    <strong>Python + Flask</strong>
+                    <div style="font-size:0.75rem;color:var(--text-muted)">Backend REST API</div>
+                </div>
+                <div style="padding:1rem;background:rgba(255,255,255,0.02);border-radius:var(--radius-md);text-align:center">
+                    <div style="font-size:2rem;margin-bottom:0.5rem">🧠</div>
+                    <strong>scikit-learn</strong>
+                    <div style="font-size:0.75rem;color:var(--text-muted)">ML Models (.pkl)</div>
+                </div>
+                <div style="padding:1rem;background:rgba(255,255,255,0.02);border-radius:var(--radius-md);text-align:center">
+                    <div style="font-size:2rem;margin-bottom:0.5rem">🖼️</div>
+                    <strong>PIL + NumPy</strong>
+                    <div style="font-size:0.75rem;color:var(--text-muted)">Image Processing</div>
+                </div>
+                <div style="padding:1rem;background:rgba(255,255,255,0.02);border-radius:var(--radius-md);text-align:center">
+                    <div style="font-size:2rem;margin-bottom:0.5rem">💾</div>
+                    <strong>SQLite</strong>
+                    <div style="font-size:0.75rem;color:var(--text-muted)">Database</div>
+                </div>
+                <div style="padding:1rem;background:rgba(255,255,255,0.02);border-radius:var(--radius-md);text-align:center">
+                    <div style="font-size:2rem;margin-bottom:0.5rem">🗺️</div>
+                    <strong>Leaflet.js</strong>
+                    <div style="font-size:0.75rem;color:var(--text-muted)">Interactive Maps</div>
+                </div>
+                <div style="padding:1rem;background:rgba(255,255,255,0.02);border-radius:var(--radius-md);text-align:center">
+                    <div style="font-size:2rem;margin-bottom:0.5rem">📊</div>
+                    <strong>Chart.js</strong>
+                    <div style="font-size:0.75rem;color:var(--text-muted)">Data Visualization</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scalability -->
+        <div class="card">
+            <h3 style="margin-bottom:1rem;font-family:'Space Grotesk',sans-serif">📈 Scalability</h3>
+            <ul style="font-size:0.9rem;color:var(--text-secondary);list-style:none;padding:0">
+                <li style="padding:0.5rem 0;border-bottom:1px solid var(--border)">✓ <strong>Database:</strong> SQLite for hackathon → PostgreSQL for production. Pixel table schema supports time-series analysis.</li>
+                <li style="padding:0.5rem 0;border-bottom:1px solid var(--border)">✓ <strong>ML Models:</strong> Pre-trained .pkl files load once at startup. Can swap to deep learning models (LSTM, CNN) without changing API.</li>
+                <li style="padding:0.5rem 0;border-bottom:1px solid var(--border)">✓ <strong>Image Processing:</strong> Auto-resize and alignment supports any resolution input. Can add GeoTIFF support for production.</li>
+                <li style="padding:0.5rem 0;border-bottom:1px solid var(--border)">✓ <strong>LLM Integration:</strong> Rule-based engine → can swap to distilGPT2 or GPT-4 API for richer summaries.</li>
+                <li style="padding:0.5rem 0">✓ <strong>Cities:</strong> Currently supports 4 Gujarat cities. Data-driven architecture allows adding any city with coordinates.</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Unified Environmental Intelligence Platform · Hackathon 2026</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

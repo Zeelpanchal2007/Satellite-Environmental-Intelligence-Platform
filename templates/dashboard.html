@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | EcoIntel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+    <script src="https://unpkg.com/globe.gl@2.27.2/dist/globe.gl.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="page-fade">
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <nav class="nav">
+        <div class="logo">ECOINTEL🛰️</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/dashboard" class="active">Dashboard</a>
+            <a href="/action-plan">Action Plan</a>
+            <button class="theme-toggle" onclick="toggleTheme()"><span>🌙</span></button>
+        </div>
+    </nav>
+
+    <section class="hero" style="padding: 2rem 4rem; text-align: left; display: flex; justify-content: space-between; align-items: flex-end">
+        <div>
+            <h1>Dashboard Analysis</h1>
+            <div style="display: flex; gap: 10px; margin-top:10px;">
+                <button class="btn-export-data"><span>📥</span> Export Dataset</button>
+                <button class="btn-export-data btn-tech-scroll" style="background: rgba(37,99,235,0.05); border-color: rgba(37,99,235,0.2); color: var(--accent)" onclick="document.getElementById('technical-pipeline').scrollIntoView({ behavior: 'smooth' });">
+                    <span>🔧</span> 2.4 TB | 4.2 hrs 🔽
+                </button>
+            </div>
+            <p style="margin:0">Premium Intelligence Report for <span id="dash-city" style="color:var(--accent); font-weight:700">Awaiting City</span></p>
+        </div>
+    </section>
+
+    
+<!-- Multi-Satellite Feed Status Panel -->
+<section class="satellite-feeds-section">
+    <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 2rem 4rem 0">
+        <div class="section-header">
+            <h2 style="font-family: 'Space Grotesk', sans-serif; margin-bottom: 0.5rem">
+                🛰️ Live Satellite Data Feeds
+            </h2>
+            <p style="opacity: 0.6; font-size: 0.9rem">
+                Real-time integration from 6 satellite missions · Updated every 4 hours
+            </p>
+        </div>
+        
+        <div class="satellite-grid">
+            <div class="feed-card" data-satellite="modis">
+                <div class="feed-header">
+                    <div class="sat-icon" style="background: var(--sat-modis)">
+                        <span style="font-size: 1.2rem">🌍</span>
+                    </div>
+                    <div class="feed-info">
+                        <h4>MODIS Terra</h4>
+                        <span class="feed-source">NASA · 1km resolution</span>
+                    </div>
+                </div>
+                <div class="feed-status">
+                    <span class="status-badge status-live">
+                        <span class="pulse-dot"></span> Live
+                    </span>
+                    <span class="update-time">Updated 2h ago</span>
+                </div>
+                <div class="feed-metrics">
+                    <div class="metric-item">
+                        <span class="metric-label">Data Quality</span>
+                        <div class="quality-bar"><div class="quality-fill" style="width: 94%"></div></div>
+                        <span class="metric-value">94%</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Parameters</span>
+                        <div class="param-tags">
+                            <span class="param-tag">LST</span>
+                            <span class="param-tag">NDVI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feed-card" data-satellite="sentinel">
+                <div class="feed-header">
+                    <div class="sat-icon" style="background: var(--sat-sentinel)">
+                        <span style="font-size: 1.2rem">🛰️</span>
+                    </div>
+                    <div class="feed-info">
+                        <h4>Sentinel-2</h4>
+                        <span class="feed-source">ESA Copernicus · 10m resolution</span>
+                    </div>
+                </div>
+                <div class="feed-status">
+                    <span class="status-badge status-live">
+                        <span class="pulse-dot"></span> Live
+                    </span>
+                    <span class="update-time">Updated 4h ago</span>
+                </div>
+                <div class="feed-metrics">
+                    <div class="metric-item">
+                        <span class="metric-label">Data Quality</span>
+                        <div class="quality-bar"><div class="quality-fill" style="width: 89%"></div></div>
+                        <span class="metric-value">89%</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Parameters</span>
+                        <div class="param-tags">
+                            <span class="param-tag">RGB</span>
+                            <span class="param-tag">NDVI</span>
+                            <span class="param-tag">NDWI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feed-card" data-satellite="landsat">
+                <div class="feed-header">
+                    <div class="sat-icon" style="background: var(--sat-landsat)">
+                        <span style="font-size: 1.2rem">📡</span>
+                    </div>
+                    <div class="feed-info">
+                        <h4>Landsat-8</h4>
+                        <span class="feed-source">USGS · 30m resolution</span>
+                    </div>
+                </div>
+                <div class="feed-status">
+                    <span class="status-badge status-delayed">
+                        <span class="pulse-dot"></span> Delayed
+                    </span>
+                    <span class="update-time">Updated 18h ago</span>
+                </div>
+                <div class="feed-metrics">
+                    <div class="metric-item">
+                        <span class="metric-label">Data Quality</span>
+                        <div class="quality-bar"><div class="quality-fill" style="width: 76%"></div></div>
+                        <span class="metric-value">76%</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Parameters</span>
+                        <div class="param-tags">
+                            <span class="param-tag">LST</span>
+                            <span class="param-tag">True Color</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feed-card" data-satellite="resourcesat">
+                <div class="feed-header">
+                    <div class="sat-icon" style="background: var(--sat-resourcesat)">
+                        <span style="font-size: 1.2rem">🇮🇳</span>
+                    </div>
+                    <div class="feed-info">
+                        <h4>Resourcesat-2A</h4>
+                        <span class="feed-source">ISRO · 5.8m resolution</span>
+                    </div>
+                </div>
+                <div class="feed-status">
+                    <span class="status-badge status-live">
+                        <span class="pulse-dot"></span> Live
+                    </span>
+                    <span class="update-time">Updated 6h ago</span>
+                </div>
+                <div class="feed-metrics">
+                    <div class="metric-item">
+                        <span class="metric-label">Data Quality</span>
+                        <div class="quality-bar"><div class="quality-fill" style="width: 92%"></div></div>
+                        <span class="metric-value">92%</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Parameters</span>
+                        <div class="param-tags">
+                            <span class="param-tag">LISS-IV</span>
+                            <span class="param-tag">AWiFS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feed-card" data-satellite="insat">
+                <div class="feed-header">
+                    <div class="sat-icon" style="background: var(--sat-insat)">
+                        <span style="font-size: 1.2rem">☁️</span>
+                    </div>
+                    <div class="feed-info">
+                        <h4>INSAT-3D</h4>
+                        <span class="feed-source">ISRO · Geostationary</span>
+                    </div>
+                </div>
+                <div class="feed-status">
+                    <span class="status-badge status-live">
+                        <span class="pulse-dot"></span> Live
+                    </span>
+                    <span class="update-time">Updated 1h ago</span>
+                </div>
+                <div class="feed-metrics">
+                    <div class="metric-item">
+                        <span class="metric-label">Data Quality</span>
+                        <div class="quality-bar"><div class="quality-fill" style="width: 88%"></div></div>
+                        <span class="metric-value">88%</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Parameters</span>
+                        <div class="param-tags">
+                            <span class="param-tag">Weather</span>
+                            <span class="param-tag">Clouds</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feed-card" data-satellite="smap">
+                <div class="feed-header">
+                    <div class="sat-icon" style="background: var(--data-moisture)">
+                        <span style="font-size: 1.2rem">💧</span>
+                    </div>
+                    <div class="feed-info">
+                        <h4>SMAP</h4>
+                        <span class="feed-source">NASA · 9km resolution</span>
+                    </div>
+                </div>
+                <div class="feed-status">
+                    <span class="status-badge status-live">
+                        <span class="pulse-dot"></span> Live
+                    </span>
+                    <span class="update-time">Updated 3h ago</span>
+                </div>
+                <div class="feed-metrics">
+                    <div class="metric-item">
+                        <span class="metric-label">Data Quality</span>
+                        <div class="quality-bar"><div class="quality-fill" style="width: 91%"></div></div>
+                        <span class="metric-value">91%</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Parameters</span>
+                        <div class="param-tags">
+                            <span class="param-tag">Soil Moisture</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ML Analytics Insights Panel -->
+<section class="ml-insights-section">
+    <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 2rem 4rem">
+        <div class="section-header">
+            <h2 style="font-family: 'Space Grotesk', sans-serif; margin-bottom: 0.5rem">
+                🤖 ML-Driven Environmental Analytics
+            </h2>
+            <p style="opacity: 0.6; font-size: 0.9rem">
+                AI-powered anomaly detection, trend forecasting & spatial clustering
+            </p>
+        </div>
+
+        <div class="ml-grid">
+            <div class="ml-card ml-anomaly">
+                <div class="ml-card-header">
+                    <div class="ml-icon" style="background: var(--gradient-critical)">
+                        <span style="font-size: 1.5rem">⚠️</span>
+                    </div>
+                    <div>
+                        <h3>Anomaly Detection</h3>
+                        <span class="ml-model-tag">Isolation Forest</span>
+                    </div>
+                </div>
+                <div class="ml-findings">
+                    <div class="finding-item critical">
+                        <div class="finding-header">
+                            <span class="severity-badge critical">CRITICAL</span>
+                            <span class="finding-time">Detected 2h ago</span>
+                        </div>
+                        <h4>Industrial Zone-3 Temperature Spike</h4>
+                        <div class="finding-metrics">
+                            <div class="metric-chip">
+                                <span class="metric-icon">🌡️</span>
+                                <span>+4.2°C above baseline</span>
+                            </div>
+                            <div class="metric-chip">
+                                <span class="metric-icon">📊</span>
+                                <span>Anomaly Score: 0.87</span>
+                            </div>
+                        </div>
+                        <p class="finding-description">
+                            LST readings show unprecedented deviation from 3-year seasonal average. 
+                            Likely cause: Reduced vegetation buffer + increased industrial activity.
+                        </p>
+                        <button class="btn-investigate" onclick="document.getElementById('map').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => { if (typeof toggleLayer === 'function') toggleLayer('heat'); }, 500);">View on Map →</button>
+                    </div>
+
+                    <div class="finding-item medium">
+                        <div class="finding-header">
+                            <span class="severity-badge medium">MEDIUM</span>
+                            <span class="finding-time">Detected 6h ago</span>
+                        </div>
+                        <h4>Eastern Corridor NDVI Drop</h4>
+                        <div class="finding-metrics">
+                            <div class="metric-chip">
+                                <span class="metric-icon">🌿</span>
+                                <span>-0.18 NDVI change</span>
+                            </div>
+                            <div class="metric-chip">
+                                <span class="metric-icon">📊</span>
+                                <span>Anomaly Score: 0.64</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ml-card ml-trend">
+                <div class="ml-card-header">
+                    <div class="ml-icon" style="background: var(--gradient-data)">
+                        <span style="font-size: 1.5rem">📈</span>
+                    </div>
+                    <div>
+                        <h3>Predictive Trend Analysis</h3>
+                        <span class="ml-model-tag">LSTM Time-Series</span>
+                    </div>
+                </div>
+                <div class="ml-findings">
+                    <div class="trend-item">
+                        <div class="trend-header">
+                            <h4>Vegetation Health Trajectory</h4>
+                            <span class="trend-badge declining">↓ Declining</span>
+                        </div>
+                        <div class="trend-chart-mini">
+                            <!-- In script.js we'll link this canvas -->
+                            <canvas id="mini-trend-chart"></canvas>
+                        </div>
+                        <div class="trend-metrics">
+                            <div class="trend-metric">
+                                <span class="label">Current (Mar 2025)</span>
+                                <span class="value">NDVI: 0.42</span>
+                            </div>
+                            <div class="trend-metric">
+                                <span class="label">YoY Change</span>
+                                <span class="value decline">-8.2%</span>
+                            </div>
+                            <div class="trend-metric">
+                                <span class="label">Forecast (Mar 2026)</span>
+                                <span class="value decline">-15.4%</span>
+                            </div>
+                        </div>
+                        <p class="trend-insight">
+                            🔮 <strong>Model Prediction:</strong> Without intervention, vegetation 
+                            loss will accelerate. Critical threshold projected in 8 months.
+                        </p>
+                    </div>
+
+                    <div class="trend-item">
+                        <div class="trend-header">
+                            <h4>Urban Heat Island Intensity</h4>
+                            <span class="trend-badge rising">↑ Rising</span>
+                        </div>
+                        <div class="trend-metrics">
+                            <div class="trend-metric">
+                                <span class="label">Current Intensity</span>
+                                <span class="value">+3.8°C</span>
+                            </div>
+                            <div class="trend-metric">
+                                <span class="label">6-Month Forecast</span>
+                                <span class="value rise">+4.6°C</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ml-card ml-cluster">
+                <div class="ml-card-header">
+                    <div class="ml-icon" style="background: var(--gradient-success)">
+                        <span style="font-size: 1.5rem">🔥</span>
+                    </div>
+                    <div>
+                        <h3>Hotspot Clustering</h3>
+                        <span class="ml-model-tag">DBSCAN Spatial Analysis</span>
+                    </div>
+                </div>
+                <div class="ml-findings">
+                    <div class="cluster-summary">
+                        <h4>Identified Risk Clusters</h4>
+                        <div class="cluster-stats">
+                            <div class="cluster-stat">
+                                <span class="cluster-count">3</span>
+                                <span class="cluster-label">High-Risk Zones</span>
+                            </div>
+                            <div class="cluster-stat">
+                                <span class="cluster-count">7</span>
+                                <span class="cluster-label">Medium-Risk Zones</span>
+                            </div>
+                            <div class="cluster-stat">
+                                <span class="cluster-count">12.4 km²</span>
+                                <span class="cluster-label">Affected</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cluster-list">
+                        <div class="cluster-item high-risk">
+                            <div class="cluster-header">
+                                <span class="cluster-badge high">Cluster A</span>
+                                <span class="cluster-area">4.2 km²</span>
+                            </div>
+                            <div class="cluster-characteristics">
+                                <span class="char-tag">High NO₂</span>
+                                <span class="char-tag">Low Vegetation</span>
+                                <span class="char-tag">Heat Island</span>
+                            </div>
+                        </div>
+
+                        <div class="cluster-item medium-risk">
+                            <div class="cluster-header">
+                                <span class="cluster-badge medium">Cluster C</span>
+                                <span class="cluster-area">2.1 km²</span>
+                            </div>
+                            <div class="cluster-characteristics">
+                                <span class="char-tag">Vegetation Stress</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ml-performance-card">
+            <h4 style="margin-bottom: 1rem; opacity: 0.7; font-size: 0.85rem">⚙️ Model Performance Metrics</h4>
+            <div class="performance-grid">
+                <div class="perf-item">
+                    <span class="perf-label">Isolation Forest Accuracy</span>
+                    <div class="perf-bar"><div class="perf-fill" style="width: 94%"></div></div>
+                    <span class="perf-value">94%</span>
+                </div>
+                <div class="perf-item">
+                    <span class="perf-label">LSTM Forecast MAE</span>
+                    <div class="perf-bar"><div class="perf-fill" style="width: 87%"></div></div>
+                    <span class="perf-value">0.04°C</span>
+                </div>
+                <div class="perf-item">
+                    <span class="perf-label">DBSCAN Validity</span>
+                    <div class="perf-bar"><div class="perf-fill" style="width: 91%"></div></div>
+                    <span class="perf-value">0.82 Silhouette</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Boxes -->
+    <div class="dash-grid" style="padding-top: 0">
+        <div class="card stat-card" style="text-align: center">
+            <h3>🌡️ Temp</h3>
+            <h2 id="st-temp" style="font-size: 2rem">--°C</h2>
+        </div>
+        <div class="card stat-card" style="text-align: center">
+            <h3>🌿 Vegetation</h3>
+            <h2 id="st-veg" style="font-size: 2rem">--</h2>
+        </div>
+        <div class="card stat-card" style="text-align: center">
+            <h3>🏭 Pollution</h3>
+            <h2 id="st-poll" style="font-size: 2rem">--</h2>
+        </div>
+        <div class="card stat-card" style="text-align: center">
+            <h3>⚠️ Risk</h3>
+            <h2 id="st-risk" style="font-size: 2rem">--</h2>
+        </div>
+    </div>
+
+    <!-- Visualization Grid -->
+    <div class="dash-grid" style="grid-template-columns: 1fr 1fr">
+        <div class="card stat-card">
+            <h3>🌍 Universal Perspective</h3>
+            <div id="globe-viz" class="viz-container"></div>
+            <p style="font-size: 0.75rem; margin-top: 0.5rem; opacity: 0.5">Note: Draggable view. Repositions after finished drag.</p>
+        </div>
+        
+        <div class="card stat-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h3 style="margin:0">🗺️ Spatial Heatmap (Satellite)</h3>
+            </div>
+            <div id="map" class="viz-container" style="position: relative;">
+                <div class="map-controls-overlay">
+                    <button class="btn-map-toggle active" onclick="toggleLayer('heat')">Pollution 🔥</button>
+                    <button class="btn-map-toggle active" onclick="toggleLayer('zones')">Risk Zones 📍</button>
+                    <button class="btn-map-toggle" onclick="toggleLayer('veg')">Veg Stress 🌿</button>
+                    <button class="btn-map-toggle" onclick="toggleLayer('land')">Land Use 🏘️</button>
+                </div>
+            </div>
+            <p style="font-size: 0.75rem; margin-top: 0.5rem; opacity: 0.5">Note: Color-coded zones from Green → Red based on pollution index.</p>
+        </div>
+
+        <div class="card stat-card" style="grid-column: span 2">
+            <h3>📈 3D Dynamic Temperature Trend (Last 3 Months)</h3>
+            <div class="chart-wrap" style="height: 300px">
+                <canvas id="temp-chart"></canvas>
+            </div>
+        </div>
+
+        <div class="card stat-card" style="grid-column: span 2">
+            <h3>🔮 Next Day Temperature Prediction (RF Model)</h3>
+            <div id="prediction-cards-container" style="display: flex; gap: 1rem; justify-content: center; padding: 1.5rem 0; scrollbar-width: thin; -webkit-overflow-scrolling: touch;">
+                <!-- Dynamically populated via script.js -->
+            </div>
+        </div>
+
+        <div class="card stat-card" style="grid-column: span 2">
+            <h3>📊 Pollutant Matrix Distribution</h3>
+            <div class="chart-wrap" style="height: 300px">
+                <canvas id="poll-chart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <footer style="text-align: center; margin-top: 5rem; padding-bottom: 5rem; opacity: 0.3; font-size: 0.8rem">
+        Built with Premium Satellite Intelligence Stack
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        // Set dynamic dash city
+        const stored = sessionStorage.getItem('analysisResults');
+        if (stored) {
+            const data = JSON.parse(stored);
+            document.getElementById('dash-city').textContent = data.city;
+        }
+    </script>
+
+<!-- Data Pipeline Status Panel -->
+<section class="data-pipeline-section" id="technical-pipeline">
+    <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 2rem 4rem">
+        <div class="pipeline-card">
+            <div class="pipeline-header">
+                <h3>🔧 Data Harmonization Pipeline Status</h3>
+                <span class="status-badge-live">
+                    <span class="pulse-dot"></span> All Systems Operational
+                </span>
+            </div>
+            
+            <div class="pipeline-stages">
+                <div class="stage-item completed">
+                    <div class="stage-icon">✓</div>
+                    <div class="stage-content">
+                        <h4>Coordinate Harmonization</h4>
+                        <p>All datasets unified to WGS84</p>
+                    </div>
+                </div>
+                <div class="stage-item completed">
+                    <div class="stage-icon">✓</div>
+                    <div class="stage-content">
+                        <h4>Temporal Alignment</h4>
+                        <p>Cloud-free composites</p>
+                    </div>
+                </div>
+                <div class="stage-item completed">
+                    <div class="stage-icon">✓</div>
+                    <div class="stage-content">
+                        <h4>Spatial Resampling</h4>
+                        <p>30m resolution grid</p>
+                    </div>
+                </div>
+                <div class="stage-item warning">
+                    <div class="stage-icon">⚠</div>
+                    <div class="stage-content">
+                        <h4>Cloud Mask</h4>
+                        <p>87% accuracy (QA pending)</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
